@@ -1,0 +1,77 @@
+/* --- СТИЛОВЕ ЗА PHONEINPUT --- */
+
+/* Общи стилове за dropdown-а */
+.phone-number-input__country {
+  color: black !important;
+  background-color: white !important;
+}
+
+.phone-number-input__country:hover {
+  background-color: #c1ff72 !important; 
+  color: #075994 !important; 
+}
+
+.phone-number-input__country-list {
+  max-height: 200px; 
+  overflow-y: auto;
+}
+
+.PhoneInputCountrySelectDropdown {
+  top: 0 !important;
+  left: -100% !important;
+  transform: translateX(0) !important;
+  width: max-content !important;
+  background-color: #075994 !important; 
+  color: white !important;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.PhoneInputCountrySelectDropdown option {
+  color: black !important; 
+  background-color: #ffffff !important; 
+}
+
+/* *** ФИНАЛНИ АГРЕСИВНИ КОРЕКЦИИ *** */
+
+/* 1. ПРЕМАХВАНЕ НА ЖМИКАНЕ В ПРОСТРАНСТВОТО И ФИНО СБИВАНЕ */
+.PhoneInputCountry {
+    /* Намаляме padding-а отдясно и отляво до 0 */
+    padding: 0px !important; 
+    /* Премахваме жмикането (caret-а) в тази зона */
+    caret-color: transparent !important;
+    /* Намаляваме отрицателния марж, за да дадем въздух (беше -10px) */
+    margin-right: -4px !important; 
+}
+
+/* 2. Намаляваме padding-а на самия бутон за избор на държава */
+.PhoneInputCountrySelect {
+    padding-left: 0px !important;
+    /* Намаляваме отрицателния марж на бутона (беше -5px) */
+    margin-left: 0px !important; 
+}
+
+/* 3. Блокираме кликане и сменяме курсора на мишката на "забранено" за кода (+359) */
+.PhoneInputCountrySelect + span {
+    /* Блокираме всякакви mouse/click събития */
+    pointer-events: none !important; 
+    /* Променяме иконата на мишката на "забранено" */
+    cursor: not-allowed !important; 
+}
+
+/* 4. Връщаме нормален курсор за input полето за писане на номера */
+.PhoneInputInput {
+    cursor: text !important;
+    caret-color: black !important; 
+    /* Коригираме лявото отместване на input полето, за да заместим изгубения padding */
+    padding-left: 10px !important;
+}
+
+.PhoneInputInputWhiteCaret {
+    /* Използваме !important, за да презапишем globalния 'black' !important */
+    caret-color: white !important; 
+}
+
+.MuiInputBase-root .flag-dropdown .selected-flag .flag {
+    display: none !important;
+}

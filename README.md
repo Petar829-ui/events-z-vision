@@ -1,42 +1,13 @@
-# Events Z Vision – Website
+# EventsZVision restoration
 
-Production website built for Events Z Vision.
+This branch imports the verified EventsZVision application snapshot without importing the previous developer repository's Git ancestry. The original owner-repository files are preserved under `legacy/previous-site/`; that directory is excluded from the active frontend build.
 
-## 🌍 Live
-https://eventszvision.bg/
+## Frontend
+Use Node 24 (verified locally: 24.22.3), the existing root lockfile, and `npm run build`. Cloudflare Pages publishes **dist only**. Never publish the repository root or server directory. See [Pages configuration](deploy/cloudflare-pages.md).
 
-## 📸 Screenshots
-![Desktop – Home](public/image-15.png)
-![Desktop – Sections](public/image-16.png)
+The Oracle backend, restored Atlas database, tunnel and HTTPS origin are already running. A frontend build must not start the backend, initialize a database, send email or make payment calls.
 
-![Mobile – Home](public/image-17.png)
-![Mobile – Menu](public/image-18.png)
+## Verification
+`node --test tools/local/not-found.test.cjs tools/local/prepublic-security.test.cjs tools/local/pages-proxy.test.mjs tools/local/migration-build.test.cjs`
 
-## ⚛️ Tech Stack
-- React
-- TypeScript
-- Tailwind CSS
-- React Router
-- Vite
-- - Responsive design (mobile-first)
-
-## 👤 My Role
-- Built the UI using React and TypeScript
-- Implemented full responsive layout (mobile, tablet, desktop)
-- Structured components and styling
-- Worked on real production requirements
-
-## 🤝 Collaboration
-Developed together with a collaborator who handled some JavaScript logic, while I focused on TypeScript and responsive UI.
-
-## ✨ Features
-- Fully responsive design
-- Clean and modern UI
-- Production-ready layout
-- Real client website
-
-## 📌 Status
-Live and actively used.
-
-## Why this project matters
-This project was built to meet real client needs and is actively used in production.
+Historical source snapshots under `legacy/` are retained for review; do not activate legacy routes automatically. Deployment, main-branch merge, primary-remote changes and main/www DNS cutover require owner approval.

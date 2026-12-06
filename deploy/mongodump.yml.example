@@ -1,0 +1,3 @@
+# MongoDB Database Tools read this protected file, keeping the URI out of process arguments.
+# Populate only after authorized database access. Install root-owned, mode 0600.
+uri: ""

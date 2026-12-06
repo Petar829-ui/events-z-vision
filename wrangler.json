@@ -1,0 +1,8 @@
+{
+  "name": "events-z-vision",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-06",
+  "vars": {
+    "API_ORIGIN": "https://origin.eventszvision.bg"
+  }
+}

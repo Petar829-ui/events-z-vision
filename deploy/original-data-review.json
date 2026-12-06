@@ -1,0 +1,43 @@
+{
+  "checkedDate": "2026-12-01",
+  "archivePath": "E:\\Users\\manol\\Downloads\\backup-11.10.2026_17-28-23_eventszv.tar.gz",
+  "matchingOriginalImages": 133,
+  "missingArchiveImages": [],
+  "differentArchiveImages": [],
+  "originalFontMatches": true,
+  "originalDatabaseExports": [],
+  "recoverableConfigurationNames": {
+    "JWT_SECRET": {
+      "nonempty": true,
+      "source": ".cl.selector/node-selector.json"
+    },
+    "MONGO_URI": {
+      "nonempty": true,
+      "source": ".cl.selector/node-selector.json",
+      "isAtlas": true
+    },
+    "RECAPTCHA_SECRET": {
+      "nonempty": true,
+      "source": ".cl.selector/node-selector.json"
+    },
+    "SESSION_SECRET": {
+      "nonempty": true,
+      "source": ".cl.selector/node-selector.json"
+    },
+    "PAYSERA_PROJECT_ID": {
+      "nonempty": true,
+      "source": ".cl.selector/node-selector.json"
+    },
+    "PAYSERA_PROJECT_PASSWORD": {
+      "nonempty": true,
+      "source": ".cl.selector/node-selector.json"
+    }
+  },
+  "originalDatabaseConnected": false,
+  "originalRecordsAvailableLocally": false,
+  "note": "Recovered configuration presence only; no values extracted, no actual .env created, no provider/database contacted.",
+  "scope": [
+    "Current worktree, excluding dependencies and synthetic test databases",
+    "Known original October 2026 hosting archive"
+  ]
+}

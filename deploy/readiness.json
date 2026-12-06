@@ -1,0 +1,50 @@
+{
+  "checkedDate": "2026-12-01",
+  "readyForLiveDeployment": false,
+  "verifiedLocalGroups": 23,
+  "verifiedDirectRoutes": 68,
+  "paymentLaunchBlockers": [],
+  "missing": [
+    "Owner confirmation of existing Atlas cluster/data and original data/index size",
+    "Oracle account free capacity and approved VM access",
+    "Existing Cloudflare zone/account control",
+    "Separately approved client ticket delivery and server-confirmed success page",
+    "Live provider configuration validity and authorized end-to-end verification"
+  ],
+  "verified": [
+    "Original integrated Express entry point",
+    "Admin authentication and unauthorized socket rejection",
+    "Enquiry and partnership persistence",
+    "Original ticket validation and synthetic signed callbacks",
+    "Database/upload persistence over backend restart",
+    "Desktop public pages and mobile core-page rendering",
+    "No email transport invocation",
+    "Caddyfile adaptation and backup Bash syntax",
+    "Production configuration positive/negative checks"
+  ],
+  "notVerified": [
+    "Original database data completeness",
+    "Actual free provider account allocation/bills",
+    "Linux ARM execution and machine reboot recovery",
+    "Public TLS issuance",
+    "Live external CAPTCHA/translation/consent behavior",
+    "Physical camera scanning",
+    "Legitimate Paysera end-to-end payment"
+  ],
+  "monthlyInfrastructureTargetEUR": 0,
+  "accountBillConfirmed": false,
+  "realPayments": 0,
+  "emailsSent": 0,
+  "testReport": ".restoration-local/runs/2026-12-01T20-33-14-291Z/verification.json",
+  "sourceMediaInventory": "deploy/inventory.json",
+  "approvedCallbackFixesVerified": true,
+  "originalConfigurationAvailableInLocalBackup": true,
+  "originalDataReview": "deploy/original-data-review.json",
+  "postPaymentProposal": "deploy/paysera-fixes-bg.md",
+  "remainingPaymentRisks": [
+    "Legacy order isTest flags require reconciliation before processing old unpaid orders",
+    "Late payment with no available seats requires manual provider reconciliation",
+    "Checkout seat deduction/order creation still use the original separate writes",
+    "Existing retention/TTL behavior must be reviewed before any original data restore"
+  ]
+}

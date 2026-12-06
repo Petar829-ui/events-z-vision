@@ -2,16 +2,133 @@
 @tailwind components;
 @tailwind utilities;
 
-
-
 html, body {
   overflow-x:hidden
-
 }
 
-html { scrollbar-gutter: stable; }
+.no-vertical-scroll {
+  overflow-y: hidden !important; 
+}
+
+.shape1 {
+  width: 280px;
+  height: 575px;
+  background-color: #c1ff72;
+  transform: rotate(190deg) skewY(10deg);
+  border-radius:60% 60% 0 0 / 100% 100% 0 0;
+  position: absolute;
+  right: 63vh;
+  top: 5vh;
+
+  clip-path: polygon(
+    29% 0%,   /* горе вляво – малко по-надолу */
+    64% 0%,  /* горе вдясно – най-горе */
+    100% 82%,/* долу вдясно */
+    0% 100%   /* долу вляво */
+  );
+}
+
+.shape2 {
+  width: 750px;
+  height: 90vh;
+  background-color: #2f492f;
+  border-radius: 20px;
+  transform: rotate(20deg) skewY(10deg);
+  position: absolute;
+  right: 10vh;
+  top: 12vh;
+
+  clip-path: polygon(
+    0% 15%,     /* горе вляво – по-ниско */
+    67% 0%,   /* горе вдясно – по-нагоре */
+    100% 60%,   /* долу вдясно */
+    0% 95%      /* долу вляво */
+  );
+}
 
 /* Fallback за браузъри без scrollbar-gutter */
 @supports not (scrollbar-gutter: stable) {
   html { overflow-y: scroll; }
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+}
+.prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+@keyframes blinkRed {
+  0%, 100% { color: #dc2626; } 
+  50% { color: #ef4444; } 
+}
+
+.blink-red {
+  animation: blinkRed 1s infinite;
+}
+
+/* 🔥 Google Translate – скриваме widget-a и банерите в страницата */
+
+/* Нашият контейнер – скрит, ползваме си наши бутони */
+#google_translate_element {
+  display: none !important;
+}
+
+/* Банерът най-отгоре (iframe) – хващаме по клас, id и src */
+iframe.goog-te-banner-frame,
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+iframe[id^="goog-te-banner-frame"],
+iframe[src*="translate.google.com"] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+}
+
+/* Контейнерът, който понякога увива целия page-content */
+.skiptranslate {
+  display: none !important;
+  height: 0 !important;
+}
+
+/* Лого и текстове "Powered by Google" и т.н. */
+.goog-te-gadget-icon,
+.goog-logo-link,
+.goog-te-gadget span {
+  display: none !important;
+}
+
+/* Google обича да бута body/ html надолу – нулираме това */
+html, body {
+  margin-top: 0 !important;
+  top: 0 !important;
+}
+
+/* По желание – стил за нашите бутони в Header */
+.lang-switcher {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.lang-switcher button {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-size: 13px;
+  font-weight: 500;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.lang-switcher button.active {
+  background: #ffffff;
+  color: #075994;
 }
