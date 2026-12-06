@@ -16,7 +16,15 @@ function validateEntries(entries, reference) {
   for (const name of ['_worker.js', '_routes.json']) if (!entries[name].equals(reference[name])) throw Error('Packaged proxy differs: ' + name);
   return { files: names.length, maxBytes: Math.max(...names.map(name => entries[name].length)) };
 }
+function validateRuntimeConfiguration(config) {
+  const allowed = ['name', 'pages_build_output_dir', 'compatibility_date', 'vars'];
+  if (Object.keys(config).some(key => !allowed.includes(key))) throw Error('Unreviewed Pages configuration or resource binding');
+  if (config.name !== 'events-z-vision' || config.pages_build_output_dir !== './dist') throw Error('Pages project/output mismatch');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(config.compatibility_date || '')) throw Error('Missing runtime compatibility date');
+  if (Object.keys(config.vars || {}).length !== 1 || config.vars.API_ORIGIN !== 'https://origin.eventszvision.bg') throw Error('Required Pages runtime API_ORIGIN binding missing or changed');
+}
 function verifyDirectory(root = path.resolve(__dirname, '../..')) {
+  validateRuntimeConfiguration(JSON.parse(fs.readFileSync(path.join(root, 'wrangler.json'), 'utf8')));
   const dist = path.join(root, 'dist');
   const entries = {};
   function walk(dir) {
@@ -30,7 +38,7 @@ function verifyDirectory(root = path.resolve(__dirname, '../..')) {
   walk(dist);
   return validateEntries(entries, Object.fromEntries(['_worker.js', '_routes.json'].map(name => [name, fs.readFileSync(path.join(root, 'public', name))])));
 }
-module.exports = { validateEntries, verifyDirectory };
+module.exports = { validateEntries, verifyDirectory, validateRuntimeConfiguration };
 if (require.main === module) {
   try { console.log('Pages output gate PASS: ' + JSON.stringify(verifyDirectory())); }
   catch (error) { console.error(error.message); process.exitCode = 1; }
