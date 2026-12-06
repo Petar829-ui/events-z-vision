@@ -1,0 +1,11 @@
+# Initial setup uses Cloudflare DNS-only records. No Cloudflare-specific proxy trust is assumed.
+www.eventszvision.bg {
+	redir https://eventszvision.bg{uri} permanent
+}
+
+eventszvision.bg {
+	encode zstd gzip
+	# Caddy forwards HTTP, WebSocket upgrades and HTTPS scheme to the loopback application.
+	# No access log is enabled: payment URLs can contain personal data and signatures.
+	reverse_proxy 127.0.0.1:5000
+}

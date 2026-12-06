@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "module": "Node20",           // Modern Node supports require() of synchronous ESM dependencies.
+    "target": "ES2020",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "outDir": "./",               
+    "rootDir": "./",              
+    "moduleResolution": "Node16", // <-- От предишната стъпка
+    "allowJs": true,
+    "resolveJsonModule": true
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules"]
+}

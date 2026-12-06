@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "include": [
+    "/api",
+    "/api/*",
+    "/socket.io",
+    "/socket.io/*",
+    "/images/blogs/*",
+    "/images/events/*",
+    "/images/partners/*"
+  ],
+  "exclude": []
+}

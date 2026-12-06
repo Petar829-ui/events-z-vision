@@ -23,3 +23,26 @@ dist-ssr
 *.sln
 *.sw?
 .env
+.restoration-local/
+
+# Local secrets, protected credentials, database exports and build artifacts
+.env.*
+!.env.example
+!.env.*.example
+*.dpapi
+*.pem
+*.key
+*.p12
+*.pfx
+*.bson
+*.bson.gz
+*.archive
+*.dump
+*.zip
+*.tar
+*.tar.gz
+*.tsbuildinfo
+.wrangler/
+backups/
+credentials/
+# Example configuration files carry names/placeholders only.

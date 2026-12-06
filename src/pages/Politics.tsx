@@ -10,13 +10,13 @@ const Politics = () => {
   {/* Header с декор изображението, видимо със -z-10 */}
 <div className="relative isolate">
   <img
-    src="43.svg"
+    src="/images/main/43.svg"
     alt="Декор"
     className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 w-[850px] h-auto object-contain z-1 opacity-70"
   />
 
     <img
-    src="43.svg"
+    src="/images/main/43.svg"
     alt="Декор"
     className="pointer-events-none absolute left-1/2 top-2/2 -translate-x-1/2 w-[850px] h-auto object-contain z-1 opacity-70"
   />

@@ -304,13 +304,13 @@ const Portfolio = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="/inquiry"
+              href="/zapitvane"
               className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors duration-200"
             >
               Изпратете запитване
             </a>
             <a
-              href="/contacts"
+              href="/kontakti"
               className="bg-transparent border-2 border-blue-600 hover:bg-blue-600 hover:text-white text-blue-600 px-8 py-4 rounded-lg text-lg font-semibold transition-colors duration-200"
             >
               Свържете се с нас

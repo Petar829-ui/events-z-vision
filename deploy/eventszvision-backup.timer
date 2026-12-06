@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily EventsZVision backup (enable only after backup configuration approval)
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=15m
+Persistent=true
+Unit=eventszvision-backup.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,34 @@
+[Unit]
+Description=EventsZVision original Express application
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=eventszvision
+Group=eventszvision
+WorkingDirectory=/srv/eventszvision/current/server
+EnvironmentFile=/etc/eventszvision/server.env
+ExecStartPre=/usr/bin/node /srv/eventszvision/current/deploy/check-config.cjs
+ExecStart=/usr/bin/node /srv/eventszvision/current/server/server.js
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/eventszvision/shared/uploads /srv/eventszvision/shared/logs
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+StandardOutput=journal
+StandardError=journal
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=100
+
+[Install]
+WantedBy=multi-user.target
