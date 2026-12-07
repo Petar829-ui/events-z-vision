@@ -17,7 +17,7 @@ export default {
     headers.set('X-Forwarded-Host', incoming.host);
     const upstream = new Request(destination, request);
     const forwarded = new Request(upstream, { headers, cache: 'no-store', redirect: 'manual' });
-    const response = await fetch(forwarded, { cf: { cacheEverything: false, cacheTtl: 0 } });
+    const response = await fetch(forwarded, { cf: { cacheEverything: false } });
     // Return the original upgrade response and its WebSocket object unchanged.
     if (response.status === 101) return response;
     const outgoing = new Headers(response.headers);

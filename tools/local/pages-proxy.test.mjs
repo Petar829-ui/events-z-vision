@@ -29,3 +29,25 @@ test('WebSocket handshake retains Upgrade and original 101 response identity', a
 test('missing, insecure or recursive backend configuration fails closed', async () => {
   for (const API_ORIGIN of ['', 'http://origin.eventszvision.bg', 'https://eventszvision.bg', 'https://user:password@origin.eventszvision.bg']) assert.equal((await worker.fetch(new Request('https://eventszvision.bg/api/events'), { ...env, API_ORIGIN })).status, 503);
 });
+
+
+test('no-store does not use a conflicting Cloudflare cache TTL override', async () => {
+  const original = globalThis.fetch;
+  try {
+    globalThis.fetch = async (request, options) => {
+      // Actual Pages logs: CacheTtl: 0 is incompatible with cache: no-store.
+      if (request.cache === 'no-store' && options?.cf?.cacheTtl !== undefined) throw new TypeError('Conflicting Cloudflare cache policy');
+      assert.equal(request.cache, 'no-store');
+      assert.equal(request.headers.get('Cache-Control'), 'no-store');
+      assert.equal(options?.cf?.cacheEverything, false);
+      return new Response('[]', { headers: { 'Content-Type': 'application/json' } });
+    };
+    for (const path of ['/api/events', '/api/events?archive=true', '/api/posts', '/api/partnerships/partners', '/images/events/fixture.jpg', '/api/auth/me']) {
+      const response = await worker.fetch(new Request('https://events-z-vision.pages.dev' + path), env);
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get('Cache-Control'), 'no-store');
+      assert.equal(response.headers.get('CDN-Cache-Control'), 'no-store');
+      assert.equal(response.headers.get('Cloudflare-CDN-Cache-Control'), 'no-store');
+    }
+  } finally { globalThis.fetch = original; }
+});

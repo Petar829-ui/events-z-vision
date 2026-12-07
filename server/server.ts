@@ -56,7 +56,16 @@ if (!process.env.FRONTEND_URL) {
 
 const frontendUrl = process.env.FRONTEND_URL;
 
-const allowedOrigins = [frontendUrl];
+// Additional frontend hosts are opt-in exact HTTPS origins, never wildcard patterns.
+const additionalFrontendOrigins = (process.env.ADDITIONAL_FRONTEND_ORIGINS || "")
+    .split(",").map(origin => origin.trim()).filter(Boolean);
+if (additionalFrontendOrigins.some(origin => {
+    try {
+        const parsed = new URL(origin);
+        return parsed.protocol !== "https:" || parsed.origin !== origin;
+    } catch { return true; }
+})) throw new Error("ADDITIONAL_FRONTEND_ORIGINS must contain exact HTTPS origins");
+const allowedOrigins = [...new Set([frontendUrl, ...additionalFrontendOrigins])];
 const corsOptions = {
     origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
         if (!origin || allowedOrigins.includes(origin)) {
