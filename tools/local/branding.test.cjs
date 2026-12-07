@@ -10,3 +10,11 @@ test('header uses the original self-contained logo and footer retains original t
  const svg=fs.readFileSync(path.join(root,'public/images/main/Events Z visioN logo1.svg'),'utf8');for(const match of svg.matchAll(/(?:xlink:)?href="([^"]+)"/g))assert.ok(match[1].startsWith('data:')||match[1].startsWith('#'));
  assert.match(fs.readFileSync(path.join(root,'src/components/Footer.tsx'),'utf8'),/Events Z Vision \|/);
 });
+
+
+test('all existing footer payment logo references resolve to real assets',()=>{
+ const footer=fs.readFileSync(path.join(root,'src/components/Footer.tsx'),'utf8');
+ const sources=[...footer.matchAll(/src="(\/images\/payments\/[^"]+)"/g)].map(m=>m[1]);
+ assert.equal(sources.length,3);
+ for(const source of sources){const asset=fs.readFileSync(path.join(root,'public',source));assert.match(asset.toString('utf8'),/<svg/);}
+});
